@@ -28,6 +28,7 @@ export default function App() {
   const [turn, setTurn] = useState('player') // 'player' | 'ai'
   const [winner, setWinner] = useState(null) // 'player' | 'ai'
   const [log, setLog] = useState([])
+  const [showHowTo, setShowHowTo] = useState(true)
 
   // Holds the timer so we can clear it if the component unmounts mid-turn.
   const aiTimer = useRef(null)
@@ -81,6 +82,16 @@ export default function App() {
     setPlacedCount(0)
     setPreview(null)
   }, [])
+
+  // Close the How-to-Play overlay with the Escape key.
+  useEffect(() => {
+    if (!showHowTo) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') setShowHowTo(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [showHowTo])
 
   // Rotate ships with the keyboard during setup ("R").
   useEffect(() => {
@@ -186,6 +197,13 @@ export default function App() {
           <span className="logo">⚓</span> Battleship
         </h1>
         <p className="tagline">Outwit the AI fleet commander.</p>
+        <button
+          type="button"
+          className="how-to-btn"
+          onClick={() => setShowHowTo(true)}
+        >
+          ? How to Play
+        </button>
       </header>
 
       <div className={`status status-${phase}`}>{statusText}</div>
@@ -302,6 +320,85 @@ export default function App() {
             </p>
             <button type="button" className="primary" onClick={newGame}>
               Play Again
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showHowTo && (
+        <div
+          className="overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="howto-title"
+          onClick={() => setShowHowTo(false)}
+        >
+          <div
+            className="overlay-card howto-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <span className="howto-badge">⚓ Welcome, Commander</span>
+            <h2 id="howto-title">How to Play Battleship</h2>
+            <p className="howto-intro">
+              Two fleets, one ocean. Take turns firing at each other&rsquo;s
+              hidden ships — the first to sink the entire enemy fleet wins.
+            </p>
+
+            <ol className="howto-steps">
+              <li>
+                <span className="howto-step-num">1</span>
+                <div>
+                  <strong>Place your fleet</strong>
+                  <p>
+                    Click your grid to drop each ship. Press <kbd>R</kbd> (or the
+                    Rotate button) to switch between horizontal and vertical.
+                    Ships can&rsquo;t overlap or hang off the edge. In a hurry?
+                    Hit <strong>Randomize</strong>.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span className="howto-step-num">2</span>
+                <div>
+                  <strong>Start the battle</strong>
+                  <p>
+                    Once all five ships are placed, press
+                    <strong> Start Battle</strong>. A second grid appears —
+                    that&rsquo;s the enemy&rsquo;s hidden waters.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span className="howto-step-num">3</span>
+                <div>
+                  <strong>Take your shots</strong>
+                  <p>
+                    Click any cell on <em>Enemy Waters</em> to fire. A
+                    <span className="howto-chip hit">red ✕</span> means a hit, a
+                    <span className="howto-chip miss">dim dot</span> means a miss.
+                    After your shot, the AI fires back.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span className="howto-step-num">4</span>
+                <div>
+                  <strong>Sink them all to win</strong>
+                  <p>
+                    Hit every cell of a ship to sink it. Use the Fleet panels and
+                    Battle Log to track progress. Sink the whole enemy fleet
+                    before they sink yours!
+                  </p>
+                </div>
+              </li>
+            </ol>
+
+            <button
+              type="button"
+              className="primary"
+              onClick={() => setShowHowTo(false)}
+            >
+              Got it — let&rsquo;s play
             </button>
           </div>
         </div>

@@ -38,6 +38,22 @@
   letter-spacing: 0.2px;
 }
 
+.how-to-btn {
+  margin-top: 14px;
+  padding: 7px 16px;
+  font-size: 0.82rem;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  color: var(--text-dim);
+}
+
+.how-to-btn:hover:not(:disabled) {
+  color: var(--accent-strong);
+  border-color: rgba(34, 211, 238, 0.45);
+  background: rgba(34, 211, 238, 0.08);
+}
+
 /* --- Status pill --------------------------------------------------------- */
 
 .status {
@@ -516,6 +532,118 @@ button.primary:hover:not(:disabled) {
   margin: 0 0 10px;
   font-size: 2rem;
   font-weight: 800;
+}
+
+/* --- How to Play card ---------------------------------------------------- */
+
+.howto-card {
+  text-align: left;
+  max-width: 560px;
+  width: calc(100vw - 36px);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 30px 34px;
+}
+
+.howto-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: 999px;
+  padding: 5px 13px;
+  margin-bottom: 14px;
+}
+
+.howto-card h2 {
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+}
+
+.howto-intro {
+  margin: 0 0 22px;
+  color: var(--text-dim);
+  line-height: 1.55;
+}
+
+.howto-steps {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.howto-steps li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.howto-step-num {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #04121f;
+  background: linear-gradient(180deg, var(--accent-strong), var(--accent-deep));
+  box-shadow: 0 4px 14px rgba(34, 211, 238, 0.3);
+}
+
+.howto-steps strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 3px;
+  color: var(--text);
+}
+
+.howto-steps p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.howto-steps p strong {
+  display: inline;
+  color: var(--accent-strong);
+  font-size: inherit;
+}
+
+.howto-chip {
+  display: inline-block;
+  margin: 0 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.howto-chip.hit {
+  color: #fff;
+  background: var(--hit);
+  box-shadow: 0 0 10px var(--hit-glow);
+}
+
+.howto-chip.miss {
+  color: var(--text-dim);
+  background: var(--panel-strong);
+  border: 1px solid var(--panel-border);
+}
+
+.howto-card .primary {
+  width: 100%;
 }
 
 .overlay-card p {
