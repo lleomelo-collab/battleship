@@ -1,0 +1,87 @@
+:root {
+  /* Surfaces */
+  --bg-0: #060b16;
+  --bg-1: #0b1426;
+  --panel: rgba(148, 178, 224, 0.05);
+  --panel-strong: rgba(148, 178, 224, 0.09);
+  --panel-border: rgba(148, 178, 224, 0.12);
+  --panel-border-strong: rgba(148, 178, 224, 0.22);
+
+  /* Water / grid */
+  --water: #0d2138;
+  --water-2: #102844;
+  --water-hover: #18476f;
+  --grid-line: rgba(148, 178, 224, 0.08);
+
+  /* Accent (sonar cyan) */
+  --accent: #22d3ee;
+  --accent-strong: #67e8f9;
+  --accent-deep: #0891b2;
+  --accent-glow: rgba(34, 211, 238, 0.45);
+
+  /* Ships */
+  --ship: #3b4a63;
+  --ship-2: #4b5e7d;
+  --ship-edge: #6b7f9e;
+
+  /* Combat states */
+  --hit: #fb3b4e;
+  --hit-glow: rgba(251, 59, 78, 0.55);
+  --sunk: #7f1d1d;
+  --sunk-2: #5b1414;
+  --miss: #6b8bb0;
+
+  /* Text */
+  --text: #eaf2ff;
+  --text-dim: #8ea3c4;
+  --text-faint: #5d708f;
+
+  /* Feedback */
+  --good: #34d399;
+  --bad: #fb3b4e;
+  --gold: #fbbf24;
+
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background:
+    radial-gradient(1100px 700px at 78% -12%, rgba(34, 211, 238, 0.12) 0%, transparent 55%),
+    radial-gradient(900px 600px at 12% 8%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+    var(--bg-0);
+  background-attachment: fixed;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
